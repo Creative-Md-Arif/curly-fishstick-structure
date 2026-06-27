@@ -1,0 +1,290 @@
+fullstack/
+│
+├── backend/                          # 100% UNCHANGED
+│   ├── .env
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── package.json
+│   ├── server.js
+│   ├── vercel.json
+│   │
+│   ├── config/
+│   │   ├── db.js
+│   │   └── cloudinary.js
+│   │
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Product.js
+│   │   ├── Category.js
+│   │   ├── Brand.js
+│   │   ├── Order.js
+│   │   ├── Payment.js              # paymentMethod, transactionId, screenshot, status
+│   │   ├── Shipping.js
+│   │   ├── Return.js
+│   │   ├── PCBuild.js
+│   │   ├── Review.js
+│   │   ├── Coupon.js
+│   │   ├── Banner.js
+│   │   ├── Campaign.js
+│   │   ├── EMI.js
+│   │   ├── Warranty.js
+│   │   ├── PriceAlert.js
+│   │   ├── StockAlert.js
+│   │   └── Notification.js
+│   │
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── userController.js
+│   │   ├── productController.js
+│   │   ├── categoryController.js
+│   │   ├── brandController.js
+│   │   ├── orderController.js
+│   │   ├── paymentController.js      # verify, getPending, approve, reject
+│   │   ├── shippingController.js
+│   │   ├── returnController.js
+│   │   ├── pcBuildController.js
+│   │   ├── reviewController.js
+│   │   ├── couponController.js
+│   │   ├── bannerController.js
+│   │   ├── campaignController.js
+│   │   ├── emiController.js
+│   │   ├── warrantyController.js
+│   │   ├── priceAlertController.js
+│   │   ├── stockAlertController.js
+│   │   ├── notificationController.js
+│   │   └── dashboardController.js
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── userRoutes.js
+│   │   ├── productRoutes.js
+│   │   ├── categoryRoutes.js
+│   │   ├── brandRoutes.js
+│   │   ├── orderRoutes.js
+│   │   ├── paymentRoutes.js          # POST /verify, GET /pending, PATCH /:id/approve, PATCH /:id/reject
+│   │   ├── shippingRoutes.js
+│   │   ├── returnRoutes.js
+│   │   ├── pcBuildRoutes.js
+│   │   ├── reviewRoutes.js
+│   │   ├── couponRoutes.js
+│   │   ├── bannerRoutes.js
+│   │   ├── campaignRoutes.js
+│   │   ├── emiRoutes.js
+│   │   ├── warrantyRoutes.js
+│   │   ├── priceAlertRoutes.js
+│   │   ├── stockAlertRoutes.js
+│   │   ├── notificationRoutes.js
+│   │   └── dashboardRoutes.js
+│   │
+│   ├── middleware/
+│   │   ├── auth.js
+│   │   ├── admin.js
+│   │   ├── errorHandler.js
+│   │   ├── upload.js
+│   │   └── validator.js
+│   │
+│   ├── utils/
+│   │   ├── generateToken.js
+│   │   ├── sendEmail.js
+│   │   ├── apiResponse.js
+│   │   ├── calcShipping.js
+│   │   ├── calcEMI.js
+│   │   ├── bkashApi.js             # DISABLED - manual payment only
+│   │   └── notify.js               # sends email on payment verify/reject
+│   │
+│   └── seeds/
+│       └── seedData.js
+│
+└── frontend/
+    ├── .env
+    ├── .env.example
+    ├── .gitignore
+    ├── package.json
+    ├── vite.config.js
+    ├── tailwind.config.js
+    ├── postcss.config.js
+    ├── vercel.json
+    ├── index.html
+    │
+    ├── public/
+    │   ├── favicon.ico
+    │   └── images/
+    │       ├── logo.png
+    │       ├── banner/
+    │       ├── products/
+    │       └── icons/
+    │
+    └── src/
+        ├── main.jsx
+        ├── App.jsx
+        ├── index.css
+        │
+        ├── api/
+        │   ├── axiosInstance.js
+        │   ├── authApi.js
+        │   ├── productApi.js
+        │   ├── categoryApi.js
+        │   ├── brandApi.js
+        │   ├── orderApi.js
+        │   ├── paymentApi.js
+        │   ├── shippingApi.js
+        │   ├── returnApi.js
+        │   ├── pcBuildApi.js
+        │   ├── reviewApi.js
+        │   ├── couponApi.js
+        │   ├── bannerApi.js
+        │   ├── campaignApi.js
+        │   ├── emiApi.js
+        │   ├── warrantyApi.js
+        │   ├── priceAlertApi.js
+        │   ├── stockAlertApi.js
+        │   ├── notificationApi.js
+        │   └── dashboardApi.js
+        │
+        ├── assets/
+        │   └── images/
+        │
+        ├── components/
+        │   ├── layout/
+        │   │   ├── TopNavbar.jsx
+        │   │   ├── SecondaryNavbar.jsx
+        │   │   ├── MainNavbar.jsx
+        │   │   ├── Footer.jsx
+        │   │   ├── MobileMenu.jsx
+        │   │   ├── AdminLayout.jsx
+        │   │   └── AdminSidebar.jsx
+        │   │
+        │   ├── ui/
+        │   │   ├── Button.jsx
+        │   │   ├── Badge.jsx
+        │   │   ├── Modal.jsx
+        │   │   ├── Skeleton.jsx
+        │   │   ├── Toast.jsx
+        │   │   ├── StarRating.jsx
+        │   │   ├── CountdownTimer.jsx
+        │   │   ├── ProductCard.jsx
+        │   │   ├── BannerSlider.jsx
+        │   │   ├── CampaignCard.jsx
+        │   │   └── CouponBanner.jsx
+        │   │
+        │   ├── home/
+        │   │   ├── HeroBanner.jsx
+        │   │   ├── FlashSale.jsx
+        │   │   ├── CategoryGrid.jsx
+        │   │   ├── FeaturedProducts.jsx
+        │   │   ├── PCBuilderBanner.jsx
+        │   │   ├── BrandMarquee.jsx
+        │   │   ├── BestSellers.jsx
+        │   │   ├── NewArrivals.jsx
+        │   │   ├── CampaignBanner.jsx
+        │   │   ├── ReviewSlider.jsx
+        │   │   ├── ServiceFeatures.jsx
+        │   │   └── Newsletter.jsx
+        │   │
+        │   ├── payment/
+        │   │   ├── PaymentMethodSelector.jsx   # bKash/Nagad/Rocket/Bank radio
+        │   │   ├── PaymentInstructions.jsx     # Step-by-step guide
+        │   │   ├── PaymentUploadForm.jsx       # Transaction ID + Screenshot
+        │   │   ├── PaymentStatusBadge.jsx      # Pending/Verified/Rejected
+        │   │   └── PaymentHistory.jsx          # User's past payments
+        │   │
+        │   └── admin/
+        │       ├── AdminDashboard.jsx
+        │       ├── AdminProducts.jsx
+        │       ├── AdminOrders.jsx
+        │       ├── AdminUsers.jsx
+        │       ├── AdminCampaigns.jsx
+        │       ├── AdminCoupons.jsx
+        │       ├── AdminBanners.jsx
+        │       ├── AdminReturns.jsx
+        │       ├── AdminWarranty.jsx
+        │       ├── AdminEMI.jsx
+        │       ├── AdminShipping.jsx
+        │       ├── AdminReviews.jsx
+        │       ├── AdminNotifications.jsx
+        │       ├── AdminSettings.jsx
+        │       └── AdminPaymentVerify.jsx      # ⭐ Admin verify manual payments
+        │
+        ├── hooks/
+        │   ├── useAuth.js
+        │   ├── useCart.js
+        │   ├── useProduct.js
+        │   ├── useWishlist.js
+        │   ├── useCompare.js
+        │   ├── useNotification.js
+        │   ├── useCampaign.js
+        │   ├── useDebounce.js
+        │   └── useLocalStorage.js
+        │
+        ├── context/
+        │   ├── AuthContext.jsx
+        │   ├── CartContext.jsx
+        │   ├── WishlistContext.jsx
+        │   ├── CompareContext.jsx
+        │   ├── NotificationContext.jsx
+        │   └── ThemeContext.jsx
+        │
+        ├── pages/
+        │   ├── public/
+        │   │   ├── HomePage.jsx
+        │   │   ├── ProductPage.jsx
+        │   │   ├── ProductDetailPage.jsx
+        │   │   ├── CategoryPage.jsx
+        │   │   ├── PCBuilderPage.jsx
+        │   │   ├── ComparePage.jsx
+        │   │   ├── EMIInfoPage.jsx
+        │   │   ├── ShippingInfoPage.jsx
+        │   │   ├── CampaignPage.jsx
+        │   │   ├── AboutPage.jsx
+        │   │   ├── ContactPage.jsx
+        │   │   └── NotFoundPage.jsx
+        │   │
+        │   ├── auth/
+        │   │   ├── LoginPage.jsx
+        │   │   └── RegisterPage.jsx
+        │   │
+        │   ├── user/
+        │   │   ├── ProfilePage.jsx
+        │   │   ├── OrderHistoryPage.jsx
+        │   │   ├── OrderTrackingPage.jsx
+        │   │   ├── WishlistPage.jsx
+        │   │   ├── ReturnPage.jsx
+        │   │   ├── WarrantyPage.jsx
+        │   │   ├── PriceAlertPage.jsx
+        │   │   ├── StockAlertPage.jsx
+        │   │   └── NotificationPage.jsx
+        │   │
+        │   ├── shop/
+        │   │   ├── CartPage.jsx
+        │   │   ├── CheckoutPage.jsx
+        │   │   ├── PaymentPage.jsx           # ⭐ Manual payment submission
+        │   │   ├── OrderSuccessPage.jsx
+        │   │   └── CouponPage.jsx
+        │   │
+        │   └── admin/
+        │       ├── AdminDashboardPage.jsx
+        │       ├── AdminProductsPage.jsx
+        │       ├── AdminOrdersPage.jsx
+        │       ├── AdminUsersPage.jsx
+        │       ├── AdminCampaignsPage.jsx
+        │       ├── AdminCouponsPage.jsx
+        │       ├── AdminBannersPage.jsx
+        │       ├── AdminReturnsPage.jsx
+        │       ├── AdminWarrantyPage.jsx
+        │       ├── AdminEMIPage.jsx
+        │       ├── AdminShippingPage.jsx
+        │       ├── AdminReviewsPage.jsx
+        │       ├── AdminNotificationsPage.jsx
+        │       ├── AdminSettingsPage.jsx
+        │       └── AdminPaymentVerifyPage.jsx  # ⭐ Admin verify page
+        │
+        ├── utils/
+        │   ├── formatPrice.js
+        │   ├── formatDate.js
+        │   ├── calcDiscount.js
+        │   └── constants.js
+        │
+        └── routes/
+            ├── AppRoutes.jsx
+            ├── AdminRoutes.jsx
+            └── ProtectedRoute.jsx
